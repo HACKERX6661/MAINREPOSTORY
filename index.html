@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Meine Projekte — iditevzop1.com</title>
+  <style>
+    body {
+      font-family: system-ui, sans-serif;
+      background: #0f172a;
+      color: #f8fafc;
+      margin: 0;
+      padding: 2rem;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+      max-width: 800px;
+      margin: 2rem auto 0;
+    }
+    a.card {
+      display: block;
+      padding: 1.25rem;
+      border-radius: 12px;
+      background: #1e293b;
+      color: #f8fafc;
+      text-decoration: none;
+      border: 1px solid #334155;
+    }
+    a.card:hover {
+      border-color: #38bdf8;
+    }
+  </style>
+</head>
+<body>
+  <h1>Meine GitHub-Websites</h1>
+  <div class="grid">
+    <a class="card" href="/qrcode/">
+      <strong>QR-Code Generator</strong>
+      <div>iditevzop1.com/qrcode</div>
+    </a>
+    <a class="card" href="/games/">
+      <strong>Browser Games</strong>
+      <div>iditevzop1.com/games</div>
+    </a>
+  </div>
+</body>
+</html>

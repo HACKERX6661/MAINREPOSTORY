@@ -1,9 +1,14 @@
 <!DOCTYPE html>
-<html lang="de">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<html lang="de"><head>
+  <script type="module" src="/@vite/client"></script>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>iditevzop1.com — HACKERX6661 Hub</title>
+  <meta name="description" content="Alle Projekte, Games und kostenlosen Web-Tools von HACKERX6661 auf einen Blick.">
+  <meta property="og:title" content="iditevzop1.com — HACKERX6661 Hub">
+  <meta property="og:description" content="Alle Projekte, Games und kostenlosen Web-Tools von HACKERX6661 auf einen Blick.">
+  <meta property="og:type" content="website">
   <style>
     :root {
       --bg-1: #070b14;
@@ -287,9 +292,436 @@
       border-radius: 16px;
       margin-top: 1rem;
     }
+
+    /* --- HINZUGEFÜGT: Auth, Versteckter Besitzer-Zugang & Developer Mode --- */
+    .hub-hidden {
+      display: none !important;
+    }
+
+    .auth-gate {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(56, 189, 248, 0.18), transparent 42%),
+        radial-gradient(circle at 80% 15%, rgba(129, 140, 248, 0.18), transparent 44%),
+        linear-gradient(160deg, var(--bg-1) 0%, var(--bg-2) 100%);
+      overflow-y: auto;
+    }
+
+    .auth-card {
+      width: 100%;
+      max-width: 430px;
+      background: rgba(15, 23, 42, 0.92);
+      backdrop-filter: blur(18px);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 1.75rem;
+      box-shadow: 0 24px 60px rgba(2, 8, 23, 0.75);
+    }
+
+    .auth-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 1.1rem;
+    }
+
+    .auth-title {
+      margin: 0;
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .auth-sub {
+      margin: 0.25rem 0 0;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    .auth-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.35rem;
+      padding: 0.3rem;
+      background: rgba(7, 11, 20, 0.75);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-bottom: 1.1rem;
+    }
+
+    .auth-tab {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 0.6rem 0.75rem;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .auth-tab.active {
+      background: var(--accent);
+      color: #07101f;
+    }
+
+    .auth-field {
+      margin-bottom: 0.9rem;
+    }
+
+    .auth-label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #cbd5e1;
+      margin-bottom: 0.35rem;
+    }
+
+    .auth-input,
+    .auth-select,
+    .auth-textarea {
+      width: 100%;
+      padding: 0.68rem 0.85rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: rgba(7, 11, 20, 0.85);
+      color: var(--text);
+      font-size: 0.92rem;
+      font-family: inherit;
+      outline: none;
+    }
+
+    .auth-input:focus,
+    .auth-select:focus,
+    .auth-textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.16);
+    }
+
+    .auth-btn {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .auth-btn-primary {
+      background: var(--accent);
+      color: #07101f;
+    }
+
+    .auth-btn-primary:hover {
+      background: #7dd3fc;
+    }
+
+    .auth-btn-guest {
+      background: rgba(30, 41, 59, 0.75);
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .auth-btn-guest:hover {
+      border-color: rgba(148, 163, 184, 0.45);
+      background: rgba(30, 41, 59, 1);
+    }
+
+    .auth-divider {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin: 1rem 0;
+      color: var(--muted);
+      font-size: 0.78rem;
+    }
+
+    .auth-divider::before,
+    .auth-divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    .auth-error {
+      margin-bottom: 0.9rem;
+      padding: 0.6rem 0.8rem;
+      border-radius: 10px;
+      font-size: 0.83rem;
+      background: rgba(248, 113, 113, 0.14);
+      border: 1px solid rgba(248, 113, 113, 0.35);
+      color: #fecaca;
+    }
+
+    .auth-footer {
+      margin-top: 1.1rem;
+      padding-top: 0.85rem;
+      border-top: 1px solid rgba(148, 163, 184, 0.12);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.76rem;
+      color: #64748b;
+    }
+
+    .owner-secret-trigger {
+      background: transparent;
+      border: none;
+      color: rgba(148, 163, 184, 0.25);
+      cursor: pointer;
+      padding: 0.3rem;
+      border-radius: 6px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: color 0.15s ease, background 0.15s ease;
+    }
+
+    .owner-secret-trigger:hover {
+      color: var(--accent);
+      background: rgba(56, 189, 248, 0.1);
+    }
+
+    .hub-user-bar {
+      max-width: 1080px;
+      margin: 0 auto 1.25rem;
+      padding: 0.7rem 1rem;
+      border-radius: 14px;
+      background: rgba(15, 23, 42, 0.82);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .hub-user-info {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: 0.86rem;
+      color: #cbd5e1;
+    }
+
+    .hub-user-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .mini-btn {
+      padding: 0.45rem 0.8rem;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: rgba(30, 41, 59, 0.85);
+      color: var(--text);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .mini-btn:hover {
+      border-color: var(--border-hover);
+      background: rgba(30, 41, 59, 1);
+    }
+
+    .mini-btn-dev {
+      background: rgba(251, 191, 36, 0.16);
+      color: var(--warn);
+      border-color: rgba(251, 191, 36, 0.4);
+    }
+
+    .mini-btn-dev.active {
+      background: var(--warn);
+      color: #07101f;
+      border-color: var(--warn);
+    }
+
+    .dev-toolbar {
+      max-width: 1080px;
+      margin: 0 auto 1.25rem;
+      padding: 0.85rem 1rem;
+      border-radius: 14px;
+      background: rgba(251, 191, 36, 0.1);
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .dev-toolbar-text {
+      font-size: 0.84rem;
+      color: #fde68a;
+    }
+
+    .dev-toolbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .dev-mode-on .filter-btn {
+      cursor: grab;
+      border-style: dashed;
+      border-color: rgba(251, 191, 36, 0.55);
+      touch-action: none;
+    }
+
+    .dev-mode-on a.card {
+      cursor: grab;
+      border-style: dashed;
+      border-color: rgba(251, 191, 36, 0.55);
+      touch-action: none;
+    }
+
+    .dev-card-controls {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.4rem;
+      padding-top: 0.6rem;
+      margin-top: 0.4rem;
+      border-top: 1px dashed rgba(251, 191, 36, 0.3);
+    }
+
+    .dev-mode-on .dev-card-controls {
+      display: flex;
+    }
+
+    .dev-chip-btn {
+      padding: 0.28rem 0.55rem;
+      border-radius: 7px;
+      border: 1px solid rgba(251, 191, 36, 0.4);
+      background: rgba(15, 23, 42, 0.9);
+      color: #fde68a;
+      font-size: 0.74rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .dev-chip-btn:hover {
+      background: rgba(251, 191, 36, 0.2);
+    }
+
+    .dev-chip-btn.danger {
+      border-color: rgba(248, 113, 113, 0.45);
+      color: #fecaca;
+    }
+
+    .dev-filter-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+    }
+
+    .dev-arrow-btn {
+      padding: 0.35rem 0.45rem;
+      border-radius: 7px;
+      border: 1px solid rgba(251, 191, 36, 0.4);
+      background: rgba(15, 23, 42, 0.85);
+      color: #fde68a;
+      font-size: 0.74rem;
+      cursor: pointer;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 150;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+      background: rgba(2, 6, 23, 0.78);
+      backdrop-filter: blur(6px);
+    }
+
+    .modal-panel {
+      width: 100%;
+      max-width: 440px;
+      background: #0f172a;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.4rem;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+
+    .modal-head h2 {
+      margin: 0;
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .modal-close {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      font-size: 1.2rem;
+      cursor: pointer;
+      padding: 0.2rem 0.4rem;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 0.5rem;
+      margin-top: 1rem;
+    }
   </style>
-</head>
-<body>
+<script src="/_aistudio-iframe.js?v=b4dec409"></script><script src="https://cdn.jsdelivr.net/npm/html2canvas-pro@2.0.4/dist/html2canvas-pro.min.js" integrity="sha384-o5pmYZiuPzDOMe4kzsNTJgIO+GR+a8k+9HFsHv+7q8aIhwuzT0fp0/T/L32ogwFE" crossorigin="anonymous"></script><style>.aistudio-hover-highlight { box-shadow: inset 0 0 0 0.5px white, inset 0 0 0 1.5px rgba(128,128,128,0.6) !important; }.aistudio-active-highlight { outline: 2px solid #87a9ff !important; outline-offset: -2px !important; box-shadow: 0 0 0 0.5px rgba(0,0,0,0.3), inset 0 0 0 0.5px rgba(0,0,0,0.3) !important; }.aistudio-generating-blur { filter: blur(5px) grayscale(100%) brightness(28%) !important; transition: filter 0.3s ease; }#aistudio-focus-mode-tag { position: absolute; display: none; align-items: center; gap: 4px; background: #87a9ff; border-radius: 12px; z-index: 10000; padding: 8px; color: #32302c; font-family: Inter, sans-serif; font-size: 14px; font-style: normal; font-weight: 500; line-height: 21px; pointer-events: none; }#aistudio-hover-mode-tag { position: absolute; display: none; align-items: center; gap: 4px; background: rgba(128,128,128,0.6); border-radius: 12px; z-index: 10000; padding: 8px; color: white; font-family: Inter, sans-serif; font-size: 14px; font-style: normal; font-weight: 500; line-height: 21px; pointer-events: none; }.aistudio-img-icon { display: none; vertical-align: middle; pointer-events: auto; cursor: pointer; }.aistudio-img-icon.visible { display: inline-flex; }#aistudio-focus-mode-tag .aistudio-img-icon { position: relative; width: 26px; height: 26px; background: #32302c; border-radius: 6px; margin: -4px -4px -4px 0; }#aistudio-focus-mode-tag .aistudio-img-icon::before { content: ""; position: absolute; top: 4px; left: 4px; width: 18px; height: 18px; background-color: white; -webkit-mask-image: url("https://fonts.gstatic.com/s/i/short-term/release/googlesymbols/edit_fix_auto/default/24px.svg"); -webkit-mask-size: contain; -webkit-mask-repeat: no-repeat; mask-image: url("https://fonts.gstatic.com/s/i/short-term/release/googlesymbols/edit_fix_auto/default/24px.svg"); mask-size: contain; mask-repeat: no-repeat; }#aistudio-hover-mode-tag .aistudio-img-icon { position: relative; width: 18px; height: 18px; margin-left: 4px; }#aistudio-hover-mode-tag .aistudio-img-icon::before { content: ""; position: absolute; top: 0; left: 0; width: 18px; height: 18px; background-color: white; -webkit-mask-image: url("https://fonts.gstatic.com/s/i/short-term/release/googlesymbols/edit_fix_auto/default/24px.svg"); -webkit-mask-size: contain; -webkit-mask-repeat: no-repeat; mask-image: url("https://fonts.gstatic.com/s/i/short-term/release/googlesymbols/edit_fix_auto/default/24px.svg"); mask-size: contain; mask-repeat: no-repeat; }#aistudio-focus-mode-tag .aistudio-img-icon:hover, #aistudio-hover-mode-tag .aistudio-img-icon:hover { background: #424242 !important; }#aistudio-focus-mode-tag .aistudio-img-icon:active, #aistudio-hover-mode-tag .aistudio-img-icon:active { background: #393f51 !important; }</style></head>
+<body class="">
+  <div id="hub-user-bar" class="hub-user-bar hub-hidden">
+    <div class="hub-user-info">
+      <strong id="hub-user-label">Hallo, Besitzer</strong>
+      <span id="hub-user-role" style="color: var(--muted);">• Besitzer-Konto</span>
+    </div>
+    <div class="hub-user-actions">
+      <button type="button" id="hub-dev-toggle" class="mini-btn mini-btn-dev">Developer Mode aktivieren</button>
+      <button type="button" id="hub-export-html" class="mini-btn">Single-HTML speichern</button>
+      <button type="button" id="hub-logout-btn" class="mini-btn">Abmelden</button>
+    </div>
+  </div>
+
+  <div id="hub-dev-toolbar" class="dev-toolbar hub-hidden">
+    <div class="dev-toolbar-text">
+      <strong>Developer Mode aktiv:</strong> Buttons &amp; Karten lassen sich frei verschieben (Ziehen oder Pfeile) und Aufgaben/Einträge direkt ändern.
+    </div>
+    <div class="dev-toolbar-actions">
+      <button type="button" id="dev-add-card" class="mini-btn mini-btn-dev">+ Aufgabe / Karte hinzufügen</button>
+      <button type="button" id="dev-reset-layout" class="mini-btn">Positionen zurücksetzen</button>
+      <button type="button" id="dev-reset-all" class="mini-btn">Alles zurücksetzen</button>
+    </div>
+  </div>
+
   <div class="wrap">
     <header>
       <div class="top-pill"><span class="dot"></span> iditevzop1.com • Project Hub</div>
@@ -303,20 +735,20 @@
           <circle cx="11" cy="11" r="8"></circle>
           <path d="m21 21-4.3-4.3"></path>
         </svg>
-        <input id="search" class="search" type="search" placeholder="Projekt suchen (z. B. AI, GTA 6, Backrooms, LexiFlow, QR)..." />
+        <input id="search" class="search" type="search" placeholder="Projekt suchen (z. B. AI, GTA 6, Backrooms, LexiFlow, QR)...">
       </div>
 
       <div class="filters">
-        <button class="filter-btn active" data-filter="all">Alle (14)</button>
-        <button class="filter-btn" data-filter="tool">Tools</button>
-        <button class="filter-btn" data-filter="game">Games</button>
-        <button class="filter-btn" data-filter="web">Web &amp; Lern-Apps</button>
+        <button class="filter-btn active" data-filter="all" data-btn-id="filter-all">Alle (14)</button>
+        <button class="filter-btn" data-filter="tool" data-btn-id="filter-tool">Tools</button>
+        <button class="filter-btn" data-filter="game" data-btn-id="filter-game">Games</button>
+        <button class="filter-btn" data-filter="web" data-btn-id="filter-web">Web &amp; Lern-Apps</button>
       </div>
     </div>
 
     <div id="grid" class="grid">
       <!-- 1. AI -->
-      <a class="card" data-cat="tool" href="https://hackerx6661.github.io/ai/" target="_blank" rel="noopener">
+      <a class="card" data-cat="tool" href="https://hackerx6661.github.io/ai/" target="_blank" rel="noopener" data-card-id="card-base-0">
         <div>
           <div class="card-top">
             <div class="icon-box">
@@ -342,7 +774,7 @@
       </a>
 
       <!-- 2. LexiFlow -->
-      <a class="card" data-cat="web" href="https://hackerx6661.github.io/lernen/" target="_blank" rel="noopener">
+      <a class="card" data-cat="web" href="https://hackerx6661.github.io/lernen/" target="_blank" rel="noopener" data-card-id="card-base-1">
         <div>
           <div class="card-top">
             <div class="icon-box">
@@ -365,7 +797,7 @@
       </a>
 
       <!-- 3. QR-Code Generator -->
-      <a class="card" data-cat="tool" href="https://hackerx6661.github.io/qr/" target="_blank" rel="noopener">
+      <a class="card" data-cat="tool" href="https://hackerx6661.github.io/qr/" target="_blank" rel="noopener" data-card-id="card-base-2">
         <div>
           <div class="card-top">
             <div class="icon-box">
@@ -393,7 +825,7 @@
       </a>
 
       <!-- 4. CandyCloud -->
-      <a class="card" data-cat="web" href="https://hackerx6661.github.io/candy-cloud/" target="_blank" rel="noopener">
+      <a class="card" data-cat="web" href="https://hackerx6661.github.io/candy-cloud/" target="_blank" rel="noopener" data-card-id="card-base-3">
         <div>
           <div class="card-top">
             <div class="icon-box">
@@ -415,7 +847,7 @@
       </a>
 
       <!-- 5. DailyNews -->
-      <a class="card" data-cat="web" href="https://hackerx6661.github.io/daily-news/" target="_blank" rel="noopener">
+      <a class="card" data-cat="web" href="https://hackerx6661.github.io/daily-news/" target="_blank" rel="noopener" data-card-id="card-base-4">
         <div>
           <div class="card-top">
             <div class="icon-box">
@@ -440,7 +872,7 @@
       </a>
 
       <!-- 6. Exit 8 -->
-      <a class="card" data-cat="game" href="https://hackerx6661.github.io/Exit8/" target="_blank" rel="noopener">
+      <a class="card" data-cat="game" href="https://hackerx6661.github.io/Exit8/" target="_blank" rel="noopener" data-card-id="card-base-5">
         <div>
           <div class="card-top">
             <div class="icon-box">
@@ -466,7 +898,7 @@
       </a>
 
       <!-- 7. Backrooms -->
-      <a class="card" data-cat="game" href="https://hackerx6661.github.io/Backrooms_-__/" target="_blank" rel="noopener">
+      <a class="card" data-cat="game" href="https://hackerx6661.github.io/Backrooms_-__/" target="_blank" rel="noopener" data-card-id="card-base-6">
         <div>
           <div class="card-top">
             <div class="icon-box">
@@ -491,7 +923,7 @@
       </a>
 
       <!-- 8. YT Downloader -->
-      <a class="card" data-cat="tool" href="https://hackerx6661.github.io/yt-downloader/" target="_blank" rel="noopener">
+      <a class="card" data-cat="tool" href="https://hackerx6661.github.io/yt-downloader/" target="_blank" rel="noopener" data-card-id="card-base-7">
         <div>
           <div class="card-top">
             <div class="icon-box">
@@ -515,7 +947,7 @@
       </a>
 
       <!-- 9. ESP32 Flasher TTGO -->
-      <a class="card" data-cat="tool" href="https://hackerx6661.github.io/Flash-/" target="_blank" rel="noopener">
+      <a class="card" data-cat="tool" href="https://hackerx6661.github.io/Flash-/" target="_blank" rel="noopener" data-card-id="card-base-8">
         <div>
           <div class="card-top">
             <div class="icon-box">
@@ -542,7 +974,7 @@
       </a>
 
       <!-- 10. ROCUS -->
-      <a class="card" data-cat="web" href="https://hackerx6661.github.io/ROCUS/" target="_blank" rel="noopener">
+      <a class="card" data-cat="web" href="https://hackerx6661.github.io/ROCUS/" target="_blank" rel="noopener" data-card-id="card-base-9">
         <div>
           <div class="card-top">
             <div class="icon-box">
@@ -567,7 +999,7 @@
       </a>
 
       <!-- 11. Geometry Dash -->
-      <a class="card" data-cat="game" href="https://hackerx6661.github.io/geometry_dash/" target="_blank" rel="noopener">
+      <a class="card" data-cat="game" href="https://hackerx6661.github.io/geometry_dash/" target="_blank" rel="noopener" data-card-id="card-base-10">
         <div>
           <div class="card-top">
             <div class="icon-box">
@@ -592,7 +1024,7 @@
       </a>
 
       <!-- 12. FPS -->
-      <a class="card" data-cat="game" href="https://hackerx6661.github.io/fps/" target="_blank" rel="noopener">
+      <a class="card" data-cat="game" href="https://hackerx6661.github.io/fps/" target="_blank" rel="noopener" data-card-id="card-base-11">
         <div>
           <div class="card-top">
             <div class="icon-box">
@@ -618,7 +1050,7 @@
       </a>
 
       <!-- 13. Converter Daniil -->
-      <a class="card" data-cat="tool" href="https://hackerx6661.github.io/converter_daniil/" target="_blank" rel="noopener">
+      <a class="card" data-cat="tool" href="https://hackerx6661.github.io/converter_daniil/" target="_blank" rel="noopener" data-card-id="card-base-12">
         <div>
           <div class="card-top">
             <div class="icon-box">
@@ -629,7 +1061,7 @@
                 <path d="M4 17h16"></path>
               </svg>
             </div>
-            <span class="badge warn">Weiterleitung</span>
+            <span class="badge ok">Converting Tools</span>
           </div>
           <div style="margin-top:0.85rem;">
             <div class="title">Converter Daniil</div>
@@ -643,7 +1075,7 @@
       </a>
 
       <!-- 14. GTA 6 -->
-      <a class="card" data-cat="game" href="https://hackerx6661.github.io/yeah-gta6/" target="_blank" rel="noopener">
+      <a class="card" data-cat="game" href="https://hackerx6661.github.io/yeah-gta6/" target="_blank" rel="noopener" data-card-id="card-base-13">
         <div>
           <div class="card-top">
             <div class="icon-box">
@@ -665,7 +1097,130 @@
       </a>
     </div>
 
-    <div id="empty" class="empty">Kein passendes Projekt gefunden.</div>
+    <div id="empty" class="empty" style="display: none;">Kein passendes Projekt gefunden.</div>
+  </div>
+
+  <!-- HINZUGEFÜGT: Anmelden / Registrieren / Gast + Versteckter Besitzer-Zugang -->
+  <div id="auth-gate" class="auth-gate" role="dialog" aria-modal="true" aria-labelledby="auth-main-title">
+    <div class="auth-card">
+      <div class="auth-head">
+        <div>
+          <h2 id="auth-main-title" class="auth-title">iditevzop1.com Hub</h2>
+          <p class="auth-sub">Melde dich an, registriere dich oder starte als Gast.</p>
+        </div>
+      </div>
+
+      <div class="auth-tabs" role="tablist" aria-label="Anmeldeart">
+        <button type="button" id="auth-tab-login" class="auth-tab active" role="tab" aria-selected="true">Anmelden</button>
+        <button type="button" id="auth-tab-register" class="auth-tab" role="tab" aria-selected="false">Registrieren</button>
+      </div>
+
+      <form id="auth-form" novalidate="">
+        <div id="auth-name-wrap" class="auth-field hub-hidden">
+          <label class="auth-label" for="auth-name">Name</label>
+          <input id="auth-name" class="auth-input" type="text" placeholder="Dein Name" autocomplete="name">
+        </div>
+        <div class="auth-field">
+          <label class="auth-label" for="auth-email">E-Mail-Adresse</label>
+          <input id="auth-email" class="auth-input" type="email" placeholder="name@beispiel.de" autocomplete="email">
+        </div>
+        <div class="auth-field">
+          <label class="auth-label" for="auth-password">Passwort</label>
+          <input id="auth-password" class="auth-input" type="password" placeholder="Mindestens 4 Zeichen" autocomplete="current-password">
+        </div>
+
+        <div id="auth-error" class="auth-error hub-hidden" role="alert"></div>
+
+        <button type="submit" id="auth-submit-btn" class="auth-btn auth-btn-primary">Anmelden</button>
+      </form>
+
+      <div class="auth-divider">oder</div>
+
+      <button type="button" id="auth-guest-btn" class="auth-btn auth-btn-guest">Als Gast fortfahren</button>
+
+      <div class="auth-footer">
+        <span>HACKERX6661 Project Hub</span>
+        <button type="button" id="owner-secret-btn" class="owner-secret-trigger" aria-label="Besitzer-Zugang öffnen" title="Code ist nur für Besitzer">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m21 2-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0 3 3L22 7l-3-3m-3.5 3.5L19 4"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- HINZUGEFÜGT: Verstecktes Besitzer-Fenster ("Code ist nur für Besitzer") -->
+  <div id="owner-modal" class="modal-backdrop hub-hidden" role="dialog" aria-modal="true" aria-labelledby="owner-modal-title">
+    <div class="modal-panel">
+      <div class="modal-head">
+        <div>
+          <h2 id="owner-modal-title">Code ist nur für Besitzer</h2>
+          <p class="auth-sub">Normale Anmeldung mit Developer Mode freischalten.</p>
+        </div>
+        <button type="button" id="owner-close-btn" class="modal-close" aria-label="Schließen">×</button>
+      </div>
+
+      <form id="owner-form">
+        <div class="auth-field">
+          <label class="auth-label" for="owner-code-input">Besitzer-Code</label>
+          <input id="owner-code-input" class="auth-input" type="password" inputmode="numeric" placeholder="••••">
+        </div>
+        <div id="owner-error" class="auth-error hub-hidden" role="alert"></div>
+        <div class="modal-actions">
+          <button type="button" id="owner-cancel-btn" class="mini-btn">Abbrechen</button>
+          <button type="submit" class="mini-btn mini-btn-dev active">Freischalten &amp; anmelden</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- HINZUGEFÜGT: Aufgaben / Karten Editor Modal (nur im Developer Mode) -->
+  <div id="dev-editor-modal" class="modal-backdrop hub-hidden" role="dialog" aria-modal="true" aria-labelledby="dev-editor-title">
+    <div class="modal-panel">
+      <div class="modal-head">
+        <h2 id="dev-editor-title">Aufgabe / Karte ändern</h2>
+        <button type="button" id="dev-editor-close" class="modal-close" aria-label="Schließen">×</button>
+      </div>
+
+      <form id="dev-editor-form">
+        <div class="auth-field">
+          <label class="auth-label" for="ed-title">Titel</label>
+          <input id="ed-title" class="auth-input" type="text" required="">
+        </div>
+        <div class="auth-field">
+          <label class="auth-label" for="ed-note">Beschreibung / Aufgabe</label>
+          <textarea id="ed-note" class="auth-textarea" rows="2" required=""></textarea>
+        </div>
+        <div class="auth-field">
+          <label class="auth-label" for="ed-url">URL</label>
+          <input id="ed-url" class="auth-input" type="url" required="">
+        </div>
+        <div class="auth-field">
+          <label class="auth-label" for="ed-cat">Kategorie</label>
+          <select id="ed-cat" class="auth-select">
+            <option value="tool">Tools</option>
+            <option value="game">Games</option>
+            <option value="web">Web &amp; Lern-Apps</option>
+          </select>
+        </div>
+        <div class="auth-field">
+          <label class="auth-label" for="ed-badge-text">Status-Badge Text</label>
+          <input id="ed-badge-text" class="auth-input" type="text" required="">
+        </div>
+        <div class="auth-field">
+          <label class="auth-label" for="ed-badge-class">Status-Farbe</label>
+          <select id="ed-badge-class" class="auth-select">
+            <option value="ok">Grün (Online / Game / Tool)</option>
+            <option value="warn">Gelb (Weiterleitung / Hinweis)</option>
+            <option value="bad">Rot (404 prüfen)</option>
+          </select>
+        </div>
+        <div class="modal-actions">
+          <button type="button" id="dev-editor-cancel" class="mini-btn">Abbrechen</button>
+          <button type="submit" class="mini-btn mini-btn-dev active">Speichern</button>
+        </div>
+      </form>
+    </div>
   </div>
 
   <script>
@@ -701,6 +1256,648 @@
         updateCards();
       });
     }
+
+    /* --- HINZUGEFÜGT: Auth, Versteckter Besitzer-Code (7165 & 1986) & Developer Mode --- */
+    (function () {
+      const STORE_KEY = "hackerx6661_hub_state_v1";
+      const OWNER_CODES = ["7165", "1986"];
+
+      const grid = document.getElementById("grid");
+      const filtersWrap = document.querySelector(".filters");
+      const authGate = document.getElementById("auth-gate");
+      const authTabLogin = document.getElementById("auth-tab-login");
+      const authTabRegister = document.getElementById("auth-tab-register");
+      const authNameWrap = document.getElementById("auth-name-wrap");
+      const authName = document.getElementById("auth-name");
+      const authEmail = document.getElementById("auth-email");
+      const authPassword = document.getElementById("auth-password");
+      const authError = document.getElementById("auth-error");
+      const authSubmitBtn = document.getElementById("auth-submit-btn");
+      const authForm = document.getElementById("auth-form");
+      const authGuestBtn = document.getElementById("auth-guest-btn");
+
+      const ownerSecretBtn = document.getElementById("owner-secret-btn");
+      const ownerModal = document.getElementById("owner-modal");
+      const ownerCloseBtn = document.getElementById("owner-close-btn");
+      const ownerCancelBtn = document.getElementById("owner-cancel-btn");
+      const ownerForm = document.getElementById("owner-form");
+      const ownerCodeInput = document.getElementById("owner-code-input");
+      const ownerError = document.getElementById("owner-error");
+
+      const userBar = document.getElementById("hub-user-bar");
+      const userLabel = document.getElementById("hub-user-label");
+      const userRoleEl = document.getElementById("hub-user-role");
+      const devToggleBtn = document.getElementById("hub-dev-toggle");
+      const exportHtmlBtn = document.getElementById("hub-export-html");
+      const logoutBtn = document.getElementById("hub-logout-btn");
+
+      const devToolbar = document.getElementById("hub-dev-toolbar");
+      const devAddCardBtn = document.getElementById("dev-add-card");
+      const devResetLayoutBtn = document.getElementById("dev-reset-layout");
+      const devResetAllBtn = document.getElementById("dev-reset-all");
+
+      const editorModal = document.getElementById("dev-editor-modal");
+      const editorTitle = document.getElementById("dev-editor-title");
+      const editorClose = document.getElementById("dev-editor-close");
+      const editorCancel = document.getElementById("dev-editor-cancel");
+      const editorForm = document.getElementById("dev-editor-form");
+      const edTitle = document.getElementById("ed-title");
+      const edNote = document.getElementById("ed-note");
+      const edUrl = document.getElementById("ed-url");
+      const edCat = document.getElementById("ed-cat");
+      const edBadgeText = document.getElementById("ed-badge-text");
+      const edBadgeClass = document.getElementById("ed-badge-class");
+
+      let authMode = "login";
+      let editingCardId = null;
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORE_KEY);
+          if (raw) return JSON.parse(raw);
+        } catch (e) {}
+        return {
+          accounts: [],
+          session: null,
+          devMode: false,
+          filterOrder: [],
+          filterOffsets: {},
+          cardOrder: [],
+          cardOffsets: {},
+          cardOverrides: {},
+          customCards: [],
+        };
+      }
+
+      const state = loadState();
+      if (!state.accounts) state.accounts = [];
+      if (!state.filterOrder) state.filterOrder = [];
+      if (!state.filterOffsets) state.filterOffsets = {};
+      if (!state.cardOrder) state.cardOrder = [];
+      if (!state.cardOffsets) state.cardOffsets = {};
+      if (!state.cardOverrides) state.cardOverrides = {};
+      if (!state.customCards) state.customCards = [];
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORE_KEY, JSON.stringify(state));
+        } catch (e) {}
+      }
+
+      // Assign stable IDs to initial cards & filter buttons
+      filterBtns.forEach((btn, idx) => {
+        btn.dataset.btnId = "filter-" + (btn.dataset.filter || idx);
+      });
+
+      const baseCardIds = [];
+      cards.forEach((card, idx) => {
+        const id = "card-base-" + idx;
+        card.dataset.cardId = id;
+        baseCardIds.push(id);
+        attachDevCardControls(card);
+        setupDraggable(card, "card", id);
+      });
+
+      filterBtns.forEach((btn) => {
+        setupDraggable(btn, "filter", btn.dataset.btnId);
+      });
+
+      function attachDevCardControls(card) {
+        if (card.querySelector(".dev-card-controls")) return;
+        const bar = document.createElement("div");
+        bar.className = "dev-card-controls";
+        bar.innerHTML =
+          '<div style="display:flex;gap:4px;">' +
+          '<button type="button" class="dev-chip-btn" data-card-move="left" title="Nach links verschieben">&larr;</button>' +
+          '<button type="button" class="dev-chip-btn" data-card-move="right" title="Nach rechts verschieben">&rarr;</button>' +
+          '</div>' +
+          '<div style="display:flex;gap:4px;">' +
+          '<button type="button" class="dev-chip-btn" data-card-edit="1">Ändern</button>' +
+          '<button type="button" class="dev-chip-btn danger" data-card-del="1">Löschen</button>' +
+          '</div>';
+
+        bar.addEventListener("click", (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          const target = e.target;
+          if (!(target instanceof HTMLElement)) return;
+          const id = card.dataset.cardId;
+          if (target.dataset.cardEdit) {
+            openCardEditor(card);
+          } else if (target.dataset.cardDel) {
+            if (id.startsWith("card-custom-")) {
+              state.customCards = state.customCards.filter((c) => c.id !== id);
+              card.remove();
+              const idx = cards.indexOf(card);
+              if (idx !== -1) cards.splice(idx, 1);
+            } else {
+              state.cardOverrides[id] = Object.assign({}, state.cardOverrides[id], { deleted: true });
+              card.classList.add("hub-hidden");
+            }
+            saveState();
+            updateAllCountsAndView();
+          } else if (target.dataset.cardMove) {
+            moveElementInContainer(grid, card, target.dataset.cardMove, "card");
+          }
+        });
+
+        card.appendChild(bar);
+      }
+
+      function setupDraggable(el, kind, id) {
+        let dragState = null;
+        el.addEventListener("pointerdown", (e) => {
+          if (!isDevActive()) return;
+          const target = e.target;
+          if (target instanceof HTMLElement && target.closest(".dev-card-controls")) return;
+          dragState = {
+            startX: e.clientX,
+            startY: e.clientY,
+            baseX: (kind === "card" ? state.cardOffsets[id]?.x : state.filterOffsets[id]?.x) || 0,
+            baseY: (kind === "card" ? state.cardOffsets[id]?.y : state.filterOffsets[id]?.y) || 0,
+            moved: false,
+          };
+          el.setPointerCapture(e.pointerId);
+        });
+
+        el.addEventListener("pointermove", (e) => {
+          if (!dragState) return;
+          const dx = e.clientX - dragState.startX;
+          const dy = e.clientY - dragState.startY;
+          if (Math.abs(dx) > 5 || Math.abs(dy) > 5) {
+            dragState.moved = true;
+            const nx = Math.max(-280, Math.min(280, Math.round(dragState.baseX + dx)));
+            const ny = Math.max(-180, Math.min(180, Math.round(dragState.baseY + dy)));
+            el.style.transform = "translate3d(" + nx + "px," + ny + "px,0)";
+            if (kind === "card") {
+              state.cardOffsets[id] = { x: nx, y: ny };
+            } else {
+              state.filterOffsets[id] = { x: nx, y: ny };
+            }
+          }
+        });
+
+        el.addEventListener("pointerup", (e) => {
+          if (!dragState) return;
+          if (el.hasPointerCapture(e.pointerId)) {
+            el.releasePointerCapture(e.pointerId);
+          }
+          if (dragState.moved) {
+            el.dataset.justDragged = "1";
+            setTimeout(() => { delete el.dataset.justDragged; }, 80);
+            saveState();
+          }
+          dragState = null;
+        });
+
+        if (kind === "card") {
+          el.addEventListener("click", (e) => {
+            if (el.dataset.justDragged === "1" || isDevActive()) {
+              e.preventDefault();
+            }
+          });
+        } else {
+          el.addEventListener("click", (e) => {
+            if (el.dataset.justDragged === "1") {
+              e.preventDefault();
+              e.stopImmediatePropagation();
+            }
+          }, true);
+        }
+      }
+
+      function moveElementInContainer(container, el, dir, kind) {
+        const items = Array.from(container.children).filter((c) => !c.classList.contains("hub-hidden"));
+        const idx = items.indexOf(el);
+        if (idx === -1) return;
+        const targetIdx = dir === "left" ? idx - 1 : idx + 1;
+        if (targetIdx < 0 || targetIdx >= items.length) return;
+        const refNode = items[targetIdx];
+        if (dir === "left") {
+          container.insertBefore(el, refNode);
+        } else {
+          container.insertBefore(el, refNode.nextSibling);
+        }
+        if (kind === "card") {
+          state.cardOrder = Array.from(grid.children).map((c) => c.dataset.cardId);
+        } else {
+          state.filterOrder = Array.from(filtersWrap.children).map((b) => b.dataset.btnId);
+        }
+        saveState();
+      }
+
+      function createCardElement(data) {
+        const a = document.createElement("a");
+        a.className = "card";
+        a.target = "_blank";
+        a.rel = "noopener";
+        a.dataset.cardId = data.id;
+        a.dataset.cat = data.cat || "tool";
+        a.href = data.href || "#";
+        const displayUrl = (data.href || "").replace(/^https?:\/\//, "");
+        a.innerHTML =
+          '<div>' +
+          '<div class="card-top">' +
+          '<div class="icon-box">' +
+          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' +
+          '<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>' +
+          '</svg>' +
+          '</div>' +
+          '<span class="badge ' + (data.badgeClass || "ok") + '"></span>' +
+          '</div>' +
+          '<div style="margin-top:0.85rem;">' +
+          '<div class="title"></div>' +
+          '<div class="note"></div>' +
+          '</div>' +
+          '</div>' +
+          '<div class="url-row">' +
+          '<span class="url-text"></span>' +
+          '<span class="arrow">&#8599;</span>' +
+          '</div>';
+        a.querySelector(".badge").textContent = data.badgeText || "Online";
+        a.querySelector(".title").textContent = data.title || "Neues Projekt";
+        a.querySelector(".note").textContent = data.note || "";
+        a.querySelector(".url-text").textContent = displayUrl;
+        attachDevCardControls(a);
+        setupDraggable(a, "card", data.id);
+        return a;
+      }
+
+      function applySavedCustomizations() {
+        // Custom cards
+        for (const custom of state.customCards) {
+          if (!grid.querySelector('[data-card-id="' + custom.id + '"]')) {
+            const el = createCardElement(custom);
+            grid.appendChild(el);
+            cards.push(el);
+          }
+        }
+
+        // Apply overrides to existing cards
+        for (const card of cards) {
+          const id = card.dataset.cardId;
+          const ov = state.cardOverrides[id];
+          if (ov) {
+            if (ov.deleted) {
+              card.classList.add("hub-hidden");
+            } else {
+              card.classList.remove("hub-hidden");
+              if (ov.title != null) card.querySelector(".title").textContent = ov.title;
+              if (ov.note != null) card.querySelector(".note").textContent = ov.note;
+              if (ov.href != null) {
+                card.href = ov.href;
+                card.querySelector(".url-text").textContent = ov.href.replace(/^https?:\/\//, "");
+              }
+              if (ov.cat != null) card.dataset.cat = ov.cat;
+              if (ov.badgeText != null) {
+                const badge = card.querySelector(".badge");
+                badge.textContent = ov.badgeText;
+                badge.className = "badge " + (ov.badgeClass || "ok");
+              }
+            }
+          }
+          const off = state.cardOffsets[id];
+          card.style.transform = off ? "translate3d(" + off.x + "px," + off.y + "px,0)" : "";
+        }
+
+        // Apply card order
+        if (state.cardOrder.length > 0) {
+          for (const id of state.cardOrder) {
+            const el = grid.querySelector('[data-card-id="' + id + '"]');
+            if (el) grid.appendChild(el);
+          }
+        }
+
+        // Apply filter offsets & order
+        for (const btn of filterBtns) {
+          const id = btn.dataset.btnId;
+          const off = state.filterOffsets[id];
+          btn.style.transform = off ? "translate3d(" + off.x + "px," + off.y + "px,0)" : "";
+        }
+        if (state.filterOrder.length > 0) {
+          for (const id of state.filterOrder) {
+            const el = filtersWrap.querySelector('[data-btn-id="' + id + '"]');
+            if (el) filtersWrap.appendChild(el);
+          }
+        }
+
+        updateAllCountsAndView();
+      }
+
+      function updateAllCountsAndView() {
+        const visibleTotal = cards.filter((c) => !c.classList.contains("hub-hidden")).length;
+        const allBtn = filterBtns.find((b) => b.dataset.filter === "all");
+        if (allBtn) allBtn.textContent = "Alle (" + visibleTotal + ")";
+        updateCards();
+      }
+
+      function isDevActive() {
+        return Boolean(state.session && state.session.role === "owner" && state.devMode);
+      }
+
+      function renderSessionUI() {
+        const sess = state.session;
+        if (!sess) {
+          authGate.classList.remove("hub-hidden");
+          userBar.classList.add("hub-hidden");
+          devToolbar.classList.add("hub-hidden");
+          document.body.classList.remove("dev-mode-on");
+          return;
+        }
+
+        authGate.classList.add("hub-hidden");
+        userBar.classList.remove("hub-hidden");
+        userLabel.textContent = "Hallo, " + sess.name;
+        userRoleEl.textContent =
+          sess.role === "owner"
+            ? "• Besitzer-Konto"
+            : sess.role === "guest"
+              ? "• Gastmodus"
+              : "• " + (sess.email || "Konto");
+
+        if (sess.role === "owner") {
+          devToggleBtn.classList.remove("hub-hidden");
+          if (state.devMode) {
+            devToggleBtn.textContent = "Developer Mode: Aktiv";
+            devToggleBtn.classList.add("active");
+            devToolbar.classList.remove("hub-hidden");
+            document.body.classList.add("dev-mode-on");
+          } else {
+            devToggleBtn.textContent = "Developer Mode aktivieren";
+            devToggleBtn.classList.remove("active");
+            devToolbar.classList.add("hub-hidden");
+            document.body.classList.remove("dev-mode-on");
+          }
+        } else {
+          devToggleBtn.classList.add("hub-hidden");
+          devToolbar.classList.add("hub-hidden");
+          document.body.classList.remove("dev-mode-on");
+        }
+      }
+
+      function setAuthMode(mode) {
+        authMode = mode;
+        authError.classList.add("hub-hidden");
+        if (mode === "register") {
+          authTabRegister.classList.add("active");
+          authTabRegister.setAttribute("aria-selected", "true");
+          authTabLogin.classList.remove("active");
+          authTabLogin.setAttribute("aria-selected", "false");
+          authNameWrap.classList.remove("hub-hidden");
+          authSubmitBtn.textContent = "Konto erstellen";
+        } else {
+          authTabLogin.classList.add("active");
+          authTabLogin.setAttribute("aria-selected", "true");
+          authTabRegister.classList.remove("active");
+          authTabRegister.setAttribute("aria-selected", "false");
+          authNameWrap.classList.add("hub-hidden");
+          authSubmitBtn.textContent = "Anmelden";
+        }
+      }
+
+      authTabLogin.addEventListener("click", () => setAuthMode("login"));
+      authTabRegister.addEventListener("click", () => setAuthMode("register"));
+
+      authForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        authError.classList.add("hub-hidden");
+        const email = authEmail.value.trim().toLowerCase();
+        const password = authPassword.value;
+
+        if (authMode === "register") {
+          const name = authName.value.trim();
+          if (name.length < 2) {
+            authError.textContent = "Bitte einen Namen mit mindestens 2 Zeichen eingeben.";
+            authError.classList.remove("hub-hidden");
+            return;
+          }
+          if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+            authError.textContent = "Bitte eine gültige E-Mail-Adresse eingeben.";
+            authError.classList.remove("hub-hidden");
+            return;
+          }
+          if (password.length < 4) {
+            authError.textContent = "Das Passwort muss mindestens 4 Zeichen lang sein.";
+            authError.classList.remove("hub-hidden");
+            return;
+          }
+          if (state.accounts.some((a) => a.email === email)) {
+            authError.textContent = "Diese E-Mail-Adresse ist bereits registriert.";
+            authError.classList.remove("hub-hidden");
+            return;
+          }
+          const acc = { id: "u-" + Date.now(), name, email, password };
+          state.accounts.push(acc);
+          state.session = { id: acc.id, name: acc.name, email: acc.email, role: "user" };
+          state.devMode = false;
+        } else {
+          const found = state.accounts.find((a) => a.email === email && a.password === password);
+          if (!found) {
+            authError.textContent = "E-Mail oder Passwort ist nicht korrekt.";
+            authError.classList.remove("hub-hidden");
+            return;
+          }
+          state.session = { id: found.id, name: found.name, email: found.email, role: "user" };
+          state.devMode = false;
+        }
+        saveState();
+        renderSessionUI();
+      });
+
+      authGuestBtn.addEventListener("click", () => {
+        state.session = { id: "guest-" + Date.now(), name: "Gast", role: "guest" };
+        state.devMode = false;
+        saveState();
+        renderSessionUI();
+      });
+
+      function openOwnerModal() {
+        ownerError.classList.add("hub-hidden");
+        ownerCodeInput.value = "";
+        ownerModal.classList.remove("hub-hidden");
+        setTimeout(() => ownerCodeInput.focus(), 30);
+      }
+
+      function closeOwnerModal() {
+        ownerModal.classList.add("hub-hidden");
+      }
+
+      ownerSecretBtn.addEventListener("click", openOwnerModal);
+      ownerCloseBtn.addEventListener("click", closeOwnerModal);
+      ownerCancelBtn.addEventListener("click", closeOwnerModal);
+
+      ownerForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const code = ownerCodeInput.value.trim();
+        if (!OWNER_CODES.includes(code)) {
+          ownerError.textContent = "Ungültiger Besitzer-Code.";
+          ownerError.classList.remove("hub-hidden");
+          return;
+        }
+        state.session = { id: "owner-" + code, name: "Besitzer", role: "owner", codeUsed: code };
+        state.devMode = true;
+        closeOwnerModal();
+        saveState();
+        renderSessionUI();
+      });
+
+      logoutBtn.addEventListener("click", () => {
+        state.session = null;
+        state.devMode = false;
+        saveState();
+        renderSessionUI();
+      });
+
+      devToggleBtn.addEventListener("click", () => {
+        if (state.session && state.session.role === "owner") {
+          state.devMode = !state.devMode;
+          saveState();
+          renderSessionUI();
+        }
+      });
+
+      function openCardEditor(card) {
+        editingCardId = card ? card.dataset.cardId : null;
+        editorTitle.textContent = card ? "Aufgabe / Karte ändern" : "Neue Aufgabe / Karte hinzufügen";
+        if (card) {
+          const badge = card.querySelector(".badge");
+          edTitle.value = card.querySelector(".title").textContent.trim();
+          edNote.value = card.querySelector(".note").textContent.trim();
+          edUrl.value = card.href;
+          edCat.value = card.dataset.cat || "tool";
+          edBadgeText.value = badge.textContent.trim();
+          edBadgeClass.value = badge.classList.contains("bad")
+            ? "bad"
+            : badge.classList.contains("warn")
+              ? "warn"
+              : "ok";
+        } else {
+          edTitle.value = "";
+          edNote.value = "";
+          edUrl.value = "https://";
+          edCat.value = "tool";
+          edBadgeText.value = "Online";
+          edBadgeClass.value = "ok";
+        }
+        editorModal.classList.remove("hub-hidden");
+      }
+
+      function closeCardEditor() {
+        editorModal.classList.add("hub-hidden");
+      }
+
+      devAddCardBtn.addEventListener("click", () => openCardEditor(null));
+      editorClose.addEventListener("click", closeCardEditor);
+      editorCancel.addEventListener("click", closeCardEditor);
+
+      editorForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const payload = {
+          title: edTitle.value.trim(),
+          note: edNote.value.trim(),
+          href: edUrl.value.trim(),
+          cat: edCat.value,
+          badgeText: edBadgeText.value.trim(),
+          badgeClass: edBadgeClass.value,
+        };
+
+        if (editingCardId) {
+          if (editingCardId.startsWith("card-custom-")) {
+            state.customCards = state.customCards.map((c) =>
+              c.id === editingCardId ? Object.assign({}, c, payload) : c
+            );
+          } else {
+            state.cardOverrides[editingCardId] = payload;
+          }
+          const cardEl = grid.querySelector('[data-card-id="' + editingCardId + '"]');
+          if (cardEl) {
+            cardEl.querySelector(".title").textContent = payload.title;
+            cardEl.querySelector(".note").textContent = payload.note;
+            cardEl.href = payload.href;
+            cardEl.querySelector(".url-text").textContent = payload.href.replace(/^https?:\/\//, "");
+            cardEl.dataset.cat = payload.cat;
+            const badge = cardEl.querySelector(".badge");
+            badge.textContent = payload.badgeText;
+            badge.className = "badge " + payload.badgeClass;
+          }
+        } else {
+          const newCard = Object.assign({ id: "card-custom-" + Date.now() }, payload);
+          state.customCards.unshift(newCard);
+          const el = createCardElement(newCard);
+          grid.insertBefore(el, grid.firstChild);
+          cards.unshift(el);
+          state.cardOrder = Array.from(grid.children).map((c) => c.dataset.cardId);
+        }
+
+        saveState();
+        updateAllCountsAndView();
+        closeCardEditor();
+      });
+
+      devResetLayoutBtn.addEventListener("click", () => {
+        state.filterOrder = [];
+        state.filterOffsets = {};
+        state.cardOrder = [];
+        state.cardOffsets = {};
+        for (const btn of filterBtns) {
+          btn.style.transform = "";
+          filtersWrap.appendChild(btn);
+        }
+        for (const id of baseCardIds) {
+          const el = grid.querySelector('[data-card-id="' + id + '"]');
+          if (el) {
+            el.style.transform = "";
+            grid.appendChild(el);
+          }
+        }
+        for (const custom of state.customCards) {
+          const el = grid.querySelector('[data-card-id="' + custom.id + '"]');
+          if (el) {
+            el.style.transform = "";
+            grid.appendChild(el);
+          }
+        }
+        saveState();
+      });
+
+      devResetAllBtn.addEventListener("click", () => {
+        state.cardOverrides = {};
+        state.customCards = [];
+        state.cardOrder = [];
+        state.cardOffsets = {};
+        state.filterOrder = [];
+        state.filterOffsets = {};
+        saveState();
+        location.reload();
+      });
+
+      exportHtmlBtn.addEventListener("click", () => {
+        const clone = document.documentElement.cloneNode(true);
+        const clonedBody = clone.querySelector("body");
+        if (clonedBody) clonedBody.classList.remove("dev-mode-on");
+        const clonedAuth = clone.querySelector("#auth-gate");
+        if (clonedAuth) clonedAuth.classList.remove("hub-hidden");
+        const clonedBar = clone.querySelector("#hub-user-bar");
+        if (clonedBar) clonedBar.classList.add("hub-hidden");
+        const clonedDev = clone.querySelector("#hub-dev-toolbar");
+        if (clonedDev) clonedDev.classList.add("hub-hidden");
+        clone.querySelectorAll(".dev-card-controls").forEach((n) => n.remove());
+        const htmlStr = "<!DOCTYPE html>\n" + clone.outerHTML;
+        const blob = new Blob([htmlStr], { type: "text/html;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "iditevzop1-hub.html";
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+      });
+
+      applySavedCustomizations();
+      renderSessionUI();
+    })();
   </script>
-</body>
-</html>
+
+
+</body></html>
